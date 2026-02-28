@@ -15,14 +15,11 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.urls import path
-from first.views import FirstView, SecondView
-from users.views import UserListCreateView, UserRetrieveUpdateDestroyAPIView
+from pizza.views import PizzaListCreateView, PizzaRetrieveUpdateDestroyView
 
 
 urlpatterns = [
-    path('first', FirstView.as_view()),
-    path('second/<int:age>/<str:name>/<slug:asd>', SecondView.as_view()),
-    path('users', UserListCreateView.as_view()),
-    path('users', UserListCreateView.as_view()),
-    path('users/<int:pk>', UserRetrieveUpdateDestroyAPIView.as_view()),
+    path('pizza', PizzaListCreateView.as_view()),
+    path('pizza/<int:pk>', PizzaRetrieveUpdateDestroyView.as_view()),
+
 ]
